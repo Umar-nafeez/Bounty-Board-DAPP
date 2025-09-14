@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bounty Board dApp</title>
+
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Web3.js -->
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+</head>
+<body class="bg-gray-900 font-inter text-white">
+
+  <div class="container mx-auto px-4 py-12 max-w-7xl">
+
+    <!-- Header -->
+    <header class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-2"> Bounty Board</h1>
+      <p class="text-lg text-gray-400">A decentralized marketplace for tasks and rewards</p>
+    </header>
+
+    <!-- Wallet Status -->
+    <section class="mb-10 p-6 bg-gray-800 rounded-xl border border-gray-700 flex flex-col md:flex-row justify-between items-center">
+      <div>
+        <h2 class="text-xl font-semibold">Your Wallet</h2>
+        <p class="text-gray-400 mt-1" id="accountStatus">Not Connected. Please connect MetaMask.</p>
+      </div>
+      <button id="connectWalletBtn" class="mt-4 md:mt-0 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+        Connect Wallet
+      </button>
+    </section>
+
+    <!-- Main Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- Sidebar -->
+      <div class="lg:col-span-1 space-y-8">
+
+        <!-- Mint Tokens -->
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+          <h2 class="text-2xl font-bold mb-4">Get BountyTokens (BTK)</h2>
+          <p class="text-gray-400 mb-4">Mint tokens to your account (owner only).</p>
+          <div class="flex items-center space-x-2">
+            <input id="mintAmountInput" type="number" placeholder="Amount" class="w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white focus:ring-indigo-500 focus:border-indigo-500">
+            <button id="mintTokensBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Mint</button>
+          </div>
+        </div>
+
+        <!-- Post Bounty -->
+        <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+          <h2 class="text-2xl font-bold mb-4">Post a New Bounty</h2>
+          <div class="space-y-4">
+            <div>
+              <label for="bountyNameInput" class="block text-sm font-medium text-gray-300">Name</label>
+              <input id="bountyNameInput" type="text" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white">
+            </div>
+            <div>
+              <label for="bountyDescriptionInput" class="block text-sm font-medium text-gray-300">Description</label>
+              <textarea id="bountyDescriptionInput" rows="3" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white"></textarea>
+            </div>
+            <div>
+              <label for="bountyRewardInput" class="block text-sm font-medium text-gray-300">Reward Amount (BTK)</label>
+              <input id="bountyRewardInput" type="number" class="mt-1 block w-full bg-gray-700 border border-gray-600 rounded-md px-3 py-2 text-white">
+            </div>
+            <div class="flex space-x-2 pt-2">
+              <button id="approveTokensBtn" class="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">1. Approve</button>
+              <button id="postBountyBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">2. Post</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bounty List -->
+      <div class="lg:col-span-2">
+        <h2 class="text-3xl font-bold mb-6">Open Bounties</h2>
+        <div id="bountyList" class="space-y-6"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+</body>
+</html>
